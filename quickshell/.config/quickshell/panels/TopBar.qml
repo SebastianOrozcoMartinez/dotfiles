@@ -53,7 +53,7 @@ PanelWindow {
     Item {
         anchors.fill: parent
 
-        // Left section (Clock, Media, Weather)
+        // Left section (Clock, Media, Weather, Package Updates)
         FloatingGroup {
             id: leftGroup
             anchors.left: parent.left
@@ -83,6 +83,16 @@ PanelWindow {
             }
 
             Weather {}
+
+            // Visual separator
+            Rectangle {
+                width: 1
+                height: 14
+                color: Qt.rgba(Theme.color8.r, Theme.color8.g, Theme.color8.b, 0.4)
+                anchors.verticalCenter: parent.verticalCenter
+            }
+
+            PackageUpdates {}
         }
 
         // Center section (Workspaces)
@@ -92,7 +102,7 @@ PanelWindow {
             Workspaces {}
         }
 
-        // Right section (System Tray, Network, Volume, Battery)
+        // Right section (System Tray, Network, Volume, Caffeine, Battery)
         FloatingGroup {
             id: rightGroup
             anchors.right: parent.right
@@ -131,6 +141,17 @@ PanelWindow {
             }
 
             Volume {}
+
+            Rectangle {
+                width: 1
+                height: 14
+                color: Qt.rgba(Theme.color8.r, Theme.color8.g, Theme.color8.b, 0.4)
+                anchors.verticalCenter: parent.verticalCenter
+            }
+
+            Caffeine {
+                targetSector: rightGroup
+            }
 
             Rectangle {
                 width: 1
