@@ -4,4 +4,11 @@
 // |  _ < (_) |  _| |
 // |_| \_\___/|_| |_|
 
+configuration {
+    // Keep rofi's Wayland surface window-sized. Since 2.1, click-to-exit is
+    // enabled by default and makes rofi map a full-screen layer surface, which
+    // breaks Hyprland's layer animations and clips the window placement.
+    click-to-exit: false;
+}
+
 @theme "~/.config/rofi/launcher.rasi"

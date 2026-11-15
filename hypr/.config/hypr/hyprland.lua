@@ -21,3 +21,8 @@ hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("XCURSOR_SIZE", "24")
+
+-- GTK 4.24 binds ext-background-effect for every surface and sends an empty
+-- blur region, which tells Hyprland not to blur those windows. Hide the
+-- protocol from GTK so the compositor's blur (and the glass rules) applies.
+hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1", true)
