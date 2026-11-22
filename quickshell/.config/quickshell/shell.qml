@@ -16,6 +16,10 @@ ShellRoot {
             OsdPanel {
                 screen: modelData
             }
+
+            FingerprintPanel {
+                screen: modelData
+            }
         }
     }
 }

@@ -1,2 +1,3 @@
 singleton Swaync Swaync.qml
 singleton Osd Osd.qml
+singleton Fingerprint Fingerprint.qml
