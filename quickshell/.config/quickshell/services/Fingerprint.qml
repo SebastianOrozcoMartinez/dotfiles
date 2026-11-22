@@ -7,10 +7,25 @@ import Quickshell.Io
 Item {
     id: root
 
-    readonly property bool active: root.state !== "idle"
+    // hyprlock renders its own fingerprint glyph, so its requests must not
+    // leak a tray popup once the lock screen goes away.
+    readonly property bool active: root.state !== "idle" && !root.suppressed
     property string state: "idle" // idle | waiting | scanning | success | fail
+    property bool suppressed: false
 
     property bool _inStatus: false
+    property bool _checkingOwner: false
+
+    Process {
+        id: hyprlockCheck
+        // pidof ignores zombie entries, unlike pgrep.
+        command: ["pidof", "hyprlock"]
+        stdout: StdioCollector {}
+        onExited: function(exitCode) {
+            if (root._checkingOwner)
+                root._finishBegin(exitCode === 0);
+        }
+    }
 
     Process {
         id: dbusMonitor
@@ -55,14 +70,31 @@ Item {
 
     function clear() {
         root.state = "idle";
+        root.suppressed = false;
+        root._checkingOwner = false;
+        hyprlockCheck.running = false;
         watchdog.stop();
         hideTimer.stop();
     }
 
     function begin() {
-        root.state = "waiting";
+        if (root.state !== "idle" || root._checkingOwner)
+            return;
+
+        root._checkingOwner = true;
+        hyprlockCheck.running = true;
+    }
+
+    function _finishBegin(fromHyprlock) {
+        root._checkingOwner = false;
+        root.suppressed = fromHyprlock;
+
+        if (root.state === "idle")
+            root.state = "waiting";
+
         watchdog.restart();
-        hideTimer.stop();
+        if (root.state !== "success" && root.state !== "fail")
+            hideTimer.stop();
     }
 
     function status(value) {
