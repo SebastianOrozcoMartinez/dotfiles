@@ -22,11 +22,12 @@ end
 alias ls lsd
 alias m "udisksctl mount -b"
 alias um "udisksctl unmount -b"
-alias fetch neofetch
+alias fetch fastfetch
 alias s "yay -Ss"
 alias S "yay -S --noconfirm"
 alias cat bat
 alias tree "lsd --tree"
+alias dir lsd
 
 function venv
     set dir (pwd)
@@ -74,3 +75,15 @@ set -gx PATH "/home/sebas/.local/bin" $PATH
 
 # Zoxideee
 zoxide init --cmd cd fish | source
+
+# Yaziiii
+function y
+    set tmp (mktemp -t "yazi-cwd.XXXXXX")
+    command yazi $argv --cwd-file="$tmp"
+    if read -z cwd <"$tmp"; and [ "$cwd" != "$PWD" ]; and test -d "$cwd"
+        builtin cd -- "$cwd"
+    end
+    command rm -f -- "$tmp"
+end
+
+fastfetch

@@ -14,16 +14,10 @@ hl.on("hyprland.start", function()
 	-- Battery management
 	hl.exec_cmd("~/.local/bin/power-auto")
 
-	hl.exec_cmd("hyprsunset &")
 	hl.exec_cmd("awww-daemon &")
 	hl.exec_cmd("blueman-applet &")
 	hl.exec_cmd("openrgb --server &")
 	hl.exec_cmd("signal-desktop &")
-	hl.exec_cmd("vesktop --start-minimized &")
 	hl.exec_cmd("zapzap &")
-	hl.exec_cmd("kdeconnect-indicator &")
 	hl.exec_cmd("qs &")
 end)
-
-hl.env("xcursor_size", "24")
-hl.env("hyprcursor_size", "24")
