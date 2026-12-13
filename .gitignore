@@ -4,6 +4,9 @@
 .cache/
 .DS_Store
 
+# Fish generated backups
+fish_variables.*
+
 # Secrets
 .env
 *.key
