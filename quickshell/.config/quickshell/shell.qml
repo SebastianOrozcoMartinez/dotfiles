@@ -20,6 +20,10 @@ ShellRoot {
             FingerprintPanel {
                 screen: modelData
             }
+
+            WallpaperPickerPanel {
+                screen: modelData
+            }
         }
     }
 }

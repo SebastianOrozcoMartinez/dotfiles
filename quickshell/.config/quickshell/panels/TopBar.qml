@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import "../components"
+import "../services"
 import "../theme"
 
 PanelWindow {
@@ -95,9 +96,24 @@ PanelWindow {
             PackageUpdates {}
         }
 
-        // Center section (Workspaces)
+        // Center section (Workspaces) — slides up while the wallpaper picker is open
         FloatingGroup {
+            id: centerGroup
             anchors.centerIn: parent
+
+            opacity: WallpaperPicker.active ? 0 : 1
+            scale: WallpaperPicker.active ? 0.9 : 1
+            enabled: !WallpaperPicker.active
+
+            transform: Translate {
+                y: WallpaperPicker.active ? -22 : 0
+                Behavior on y {
+                    NumberAnimation { duration: 220; easing.type: Easing.OutCubic }
+                }
+            }
+
+            Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutQuad } }
+            Behavior on scale { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
 
             Workspaces {}
         }
