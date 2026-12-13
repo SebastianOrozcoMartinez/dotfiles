@@ -37,17 +37,31 @@ bind(mainMod .. " + P", hl.dsp.window.pseudo())
 exec(mainMod .. " + SHIFT + L", "hyprlock")
 exec(mainMod .. " + SHIFT + T", "udevadm trigger --subsystem-match=input --action=change")
 
+-- auto_consuming lets the key through to the focused window when we bail out,
+-- so fullscreen games still receive CTRL+space instead of having it swallowed.
 bind(ctrl .. " + space", function()
 	local win = hl.get_active_window()
 	if win and win.fullscreen >= 2 then
-		hl.dispatch(hl.dsp.no_op())
-		return
+		return { ok = false }
 	end
-	hl.dispatch(hl.dsp.exec_cmd("~/.config/hypr/scripts/walmenu2.fish"))
-end)
+	hl.dispatch(hl.dsp.exec_cmd("qs ipc call wallpaper toggle 2>/dev/null || ~/.config/hypr/scripts/walmenu2.fish"))
+end, { auto_consuming = true })
 
-exec(mainMod .. " + Print", "hyprshot -m region --clipboard-only")
-exec(mainMod .. " + SHIFT + Print", "hyprpicker | wl-copy")
+-- DWT ("disable while typing") is on by default so normal typing doesn't drag
+-- the cursor, but it's lifted while a window is fullscreen: games can then move
+-- the camera with the touchpad while holding movement keys (e.g. W).
+local function update_touchpad_dwt()
+	local win = hl.get_active_window()
+	local fullscreen = win ~= nil and win.fullscreen >= 2
+	hl.config({ input = { touchpad = { disable_while_typing = not fullscreen } } })
+end
+
+hl.on("window.active", update_touchpad_dwt)
+hl.on("window.fullscreen", update_touchpad_dwt)
+hl.on("config.reloaded", update_touchpad_dwt)
+
+exec("Print", "hyprshot -m region --clipboard-only")
+exec("SHIFT" .. " + Print", "hyprpicker | wl-copy")
 
 exec(mainMod .. " + F1", "~/.config/hypr/scripts/toggle_monitor_focus.sh")
 
@@ -92,29 +106,13 @@ bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 -- Volume
 --------------------------------------------------
 
-exec(
-	"Control_R + Up",
-	"wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
-	{ locked = true, repeating = true }
-)
+exec("Control_R + Up", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", { locked = true, repeating = true })
 
-exec(
-	"Control_R + Down",
-	"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
-	{ locked = true, repeating = true }
-)
+exec("Control_R + Down", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", { locked = true, repeating = true })
 
-exec(
-	"XF86AudioRaiseVolume",
-	"wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
-	{ locked = true, repeating = true }
-)
+exec("XF86AudioRaiseVolume", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", { locked = true, repeating = true })
 
-exec(
-	"XF86AudioLowerVolume",
-	"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
-	{ locked = true, repeating = true }
-)
+exec("XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", { locked = true, repeating = true })
 
 exec("XF86AudioMute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", { locked = true, repeating = true })
 
@@ -124,9 +122,17 @@ exec("XF86AudioMicMute", "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", { locke
 -- Brightness
 --------------------------------------------------
 
-exec("XF86MonBrightnessUp", "qs ipc call osd brightnessUp 2>/dev/null || brightnessctl -e4 -n2 set 5%+", { locked = true, repeating = true })
+exec(
+	"XF86MonBrightnessUp",
+	"qs ipc call osd brightnessUp 2>/dev/null || brightnessctl -e4 -n2 set 5%+",
+	{ locked = true, repeating = true }
+)
 
-exec("XF86MonBrightnessDown", "qs ipc call osd brightnessDown 2>/dev/null || brightnessctl -e4 -n2 set 5%-", { locked = true, repeating = true })
+exec(
+	"XF86MonBrightnessDown",
+	"qs ipc call osd brightnessDown 2>/dev/null || brightnessctl -e4 -n2 set 5%-",
+	{ locked = true, repeating = true }
+)
 
 --------------------------------------------------
 -- Spotify

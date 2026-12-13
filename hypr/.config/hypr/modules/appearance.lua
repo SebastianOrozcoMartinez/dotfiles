@@ -12,7 +12,7 @@ return {
 		gaps_out = 20,
 		border_size = 0,
 
-		layout = "dwindle",
+		layout = "master",
 		resize_on_border = true,
 		hover_icon_on_border = true,
 		extend_border_grab_area = 20,
@@ -28,7 +28,7 @@ return {
 		blur = {
 			enabled = true,
 			size = 3,
-			passes = 3,
+			passes = 2,
 			vibrancy = 0.1696,
 		},
 

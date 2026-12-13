@@ -59,6 +59,15 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
+	name = "hyprpicker",
+	match = {
+		namespace = "hyprpicker",
+	},
+
+	no_anim = true,
+})
+
+hl.layer_rule({
 	name = "rofi-animation",
 	match = {
 		namespace = "rofi",
@@ -82,6 +91,16 @@ hl.layer_rule({
 	name = "quickshell-osd",
 	match = {
 		namespace = "quickshell-osd",
+	},
+
+	blur = true,
+	ignore_alpha = 0.5,
+})
+
+hl.layer_rule({
+	name = "quickshell-picker",
+	match = {
+		namespace = "quickshell-picker",
 	},
 
 	blur = true,
@@ -119,6 +138,8 @@ hl.window_rule({
 			.. "|org.pulseaudio.pavucontrol"
 			.. "|org.gnome.Calendar"
 			.. "|org.gnome.Contacts"
+			.. "|org.localsend.localsend_app"
+			.. "|steam"
 			.. ")$",
 	},
 

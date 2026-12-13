@@ -14,8 +14,8 @@ MouseArea {
     readonly property bool dnd: Swaync.dnd
 
     readonly property string icon: {
-        if (dnd) return "󰂛";        // DND on
-        if (count > 0) return "󰂚";  // Notifications pending
+        if (dnd) return "";        // DND on
+        if (count > 0) return "";  // Notifications pending
         return "󰂜";                 // No notifications
     }
 
